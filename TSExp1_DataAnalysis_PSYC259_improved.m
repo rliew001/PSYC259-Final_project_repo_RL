@@ -58,48 +58,60 @@ responserows = struct([]);
 for subjectNumber = 1:numel(participantfiles)
     filename = participantfiles(subjectNumber).name;
     filecontents = load(fullfile(dataFolder, filename));
-    trials = fileContents.(variableNames{1}).Trial;
+    columnnames = fieldnames(filecontents);
+    trials = filecontents.(columnnames{1}).Trial;
 
     for trialnumber = 1:numel(trials)
-        trial = trials(trialNumber);
+        trial = trials(trialnumber);
         responses = trial.ResponsesDone;
 
 
         numberofresponses = numel(responses);
         throwawaytrial = numberofresponses ~= expectedResponses;
-        isablockingtrial = isequal(sideSequence, [1 1 1 1 2 2 2 2]) || isequal(sideSequence, [2 2 2 2 1 1 1 1]);
         whichtaskyoustartedwith = getvalue(responses(1), 'TaskEase'); % this actually lets me check to see inital task choice whether it is easy or hard 
         whichsideyoustartedwith = getvalue(responses(1), 'ResponseSide'); % checks for left or right first
 
 
-        for responsesnumber = 1:numberofresponses
-            response = repsonses(responseNumber);
-            responseRows (end+1).subjectNumber = subjectNumber;
-            responseRows(end).trialnumber = trialNumber;
-            responseRows(end).responsenumber = responseNumber;
-            responseRows(end).taskdifficulty = getValue(response, "TaskEase");
-            responseRows(end).taskrow = getValue(response, 'TaskRow');
-            responseRows(end).responsetime = getValue(response,'ResponseTime');
-            responseRows(end).accuracy = getValue(response,'Accuracy');
-            responseRows(end).throwawaytrial = throwawaytrial;
-            responseRows(end).isablockingtrial = isablockingtrial;
+        for responsenumber = 1:numberofresponses
+            response = responses(responsenumber);
+            responserows(end+1).subjectNumber = subjectNumber;
+            responserows(end).trialnumber = trialnumber;
+            responserows(end).responsenumber = responsenumber;
+            responserows(end).taskdifficulty = getValue(response, "TaskEase");
+            responserows(end).taskrow = getValue(response, 'TaskRow');
+            responserows(end).responsetime = getValue(response,'ResponseTime');
+            responserows(end).accuracy = getValue(response,'Accuracy');
+            responserows(end).throwawaytrial = throwawaytrial;
+            
+            % this inside loop is going to be the response level
+            % unpacking... listing out all of the columns names that you
+            % want/ need to be in your table...
         end 
 
         
+        trialrows(end+1).subjectNumber = subjectNumber;
+        trialrows(end).trialnumber = trialNumber;
+        trialrows(end).easytaskside = easyTaskSide; 
+        trialrows(end).hardtaskside = hardTaskSide; 
+        trialrows(end).totalaccuracy = getValue(trial, 'SumAccuracy');
+        trialrows(end).completiontime = getValue(trial, 'CompletionTime');
+        trialrows(end).taskswtiches = getValue(trial, 'TaskSwtiches');
+        trialrows(end).totaleasyrt = sum(trial.EasyTaskRT);
+        trialrows(end).totalhardrt = sum(trial.HardTaskRT);
+        trialrows(end).numberofresponses = numberofresponses;
+        trialrows(end).throwawaytrial = throwawaytrial;
+        
+
+    end
+end 
+
+trialTable = struct2table(trialrows); %making sure that each of the elements have one row that is in the struct
+responseTable = struct2table(responserows);
 
     
 
 
-
-
-
-
-
-
-
-
-
-%% function 
+% function 
 
 function value = getvalue(structure, fieldname)
 if isfield(structure,fieldname) && ~isempty(structure.(fieldname))
