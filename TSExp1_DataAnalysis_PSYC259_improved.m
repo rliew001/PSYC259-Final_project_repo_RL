@@ -52,7 +52,7 @@ set(groot, 'defaultAxesFontName', 'Times New Roman', 'defaultAxesFontSize', 14, 
 % response level at the same time. 
 
 participantfiles = dir(fullfile(dataFolder, '*.mat'));
-trialrows    = struct([]); % starting with an empty matrix so we can add the data inside 
+trialrows    = struct([]); % starting with an empty struct array so we can add the data inside 
 responserows = struct([]);
 
 for subjectNumber = 1:numel(participantfiles)
