@@ -160,7 +160,7 @@ exportgraphics(figure1, fullfile(outputFolder,"Figure1_Taskswitches.png"))
 
 
 
-% function 
+%% 6 function 
 
 function value = getvalue(structure, fieldname)
 if isfield(structure,fieldname) && ~isempty(structure.(fieldname))
