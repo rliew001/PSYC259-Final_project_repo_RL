@@ -77,10 +77,10 @@ for subjectNumber = 1:numel(participantfiles)
             responserows(end+1).subjectNumber = subjectNumber;
             responserows(end).trialnumber = trialnumber;
             responserows(end).responsenumber = responsenumber;
-            responserows(end).taskdifficulty = getValue(response, "TaskEase");
-            responserows(end).taskrow = getValue(response, 'TaskRow');
-            responserows(end).responsetime = getValue(response,'ResponseTime');
-            responserows(end).accuracy = getValue(response,'Accuracy');
+            responserows(end).taskdifficulty = getvalue(response, "TaskEase");
+            responserows(end).taskrow = getvalue(response, 'TaskRow');
+            responserows(end).responsetime = getvalue(response,'ResponseTime');
+            responserows(end).accuracy = getvalue(response,'Accuracy');
             responserows(end).throwawaytrial = throwawaytrial;
             
             % this inside loop is going to be the response level
@@ -90,12 +90,12 @@ for subjectNumber = 1:numel(participantfiles)
 
         
         trialrows(end+1).subjectNumber = subjectNumber;
-        trialrows(end).trialnumber = trialNumber;
-        trialrows(end).easytaskside = easyTaskSide; 
-        trialrows(end).hardtaskside = hardTaskSide; 
-        trialrows(end).totalaccuracy = getValue(trial, 'SumAccuracy');
-        trialrows(end).completiontime = getValue(trial, 'CompletionTime');
-        trialrows(end).taskswtiches = getValue(trial, 'TaskSwtiches');
+        trialrows(end).trialnumber = trialnumber;
+        trialrows(end).easytaskside = getvalue(trial, 'EasyTaskSide'); 
+        trialrows(end).hardtaskside = getvalue(trial, 'HardTaskSide'); 
+        trialrows(end).totalaccuracy = getvalue(trial, 'SumAccuracy');
+        trialrows(end).completiontime = getvalue(trial, 'CompletionTime');
+        trialrows(end).taskswitches = getvalue(trial, 'TaskSwitches');
         trialrows(end).totaleasyrt = sum(trial.EasyTaskRT);
         trialrows(end).totalhardrt = sum(trial.HardTaskRT);
         trialrows(end).numberofresponses = numberofresponses;
