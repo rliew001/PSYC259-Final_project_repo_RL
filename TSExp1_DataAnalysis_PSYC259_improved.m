@@ -4,15 +4,10 @@
 % Sections 
 % 1. Settings 
 % 2. Loop for loading participant files 
-% 3. Checking data rows to see if there are missing rows 
-% 4. Catching outliars 
-% 5. Saving data that was unpacked 
-% 6. Quick descriptives (mean for easy and hard, accuracy for easy and hard
-% 7. Figure quickly showing task sswithcing frequency
-% 8. Figure showing completion time for every trial for each subject
-% (looking at outliars)
-% 9. Figure showing accuracy for each subject
-% 10. Helper function to exstract data from structure 
+% 3. Saving the data into a CSV
+% 4. Showing quick descriptives
+% 5. figure of task switching frequency
+% 6. Helper function to exstract data from structure 
 
 %% 1. Settings 
 clear ; close all ; clc ;
@@ -108,7 +103,61 @@ end
 trialTable = struct2table(trialrows); %making sure that each of the elements have one row that is in the struct
 responseTable = struct2table(responserows);
 
+%% 3  Save the tables
+writetable(trialTable,    fullfile(outputFolder, 'TS_Exp1_v7_trials.csv'));
+writetable(responseTable, fullfile(outputFolder, 'TS_Exp1_v7_responses.csv'));
     
+
+%% 4 showing quick descriptives (and also flagging throwaway trials and outliars)
+
+responseTable.isoutliarrt = false(height(responseTable), 1); %this is checking to see if the times are outliars and if the trial is a throwawaytrial
+for difficulty = 1:2
+    for row = 1:4
+        inGroup = responseTable.taskdifficulty == difficulty & ...
+                  responseTable.taskrow == row & ~responseTable.throwawaytrial;
+        times   = responseTable.responsetime(inGroup);
+        zScores = (times - mean(times)) / std(times);
+        responseTable.isoutliarrt(inGroup) = abs(zScores) > outlierCutoffSD;
+    end
+end
+
+
+validResponses = responseTable(~responseTable.throwawaytrial, :);      % not adding the trials that had more responses
+keptResponses  = validResponses(~validResponses.isoutliarrt, :);      % taking out the outliars
+validTrials    = trialTable(~trialTable.throwawaytrial, :);
+
+fprintf('\nOutliers: %d easy-task responses, %d hard-task responses (of %d).\n', ...
+        sum(validResponses.isoutliarrt & validResponses.taskdifficulty == 1), ...
+        sum(validResponses.isoutliarrt & validResponses.taskdifficulty == 2), height(validResponses));
+fprintf('The 5 slowest responses:\n');
+disp(head(sortrows(validResponses(:, {'subjectNumber', 'trialnumber', 'taskdifficulty', ...
+     'taskrow', 'responsetime'}), 'responsetime', 'descend'), 5));
+
+fprintf('\n--- Descriptives stats (trials with a valid response) ---\n');
+fprintf('Mean completion time:   %.2f s\n', mean(validTrials.completiontime));
+fprintf('Mean total easy time:   %.2f s\n', mean(validTrials.totaleasyrt));
+fprintf('Mean total hard time:   %.2f s\n', mean(validTrials.totalhardrt));
+fprintf('Mean rows correct (out of 8 total rows): %.2f\n', mean(validTrials.totalaccuracy));
+
+%thefprintf is showing all of the quick descriptives that are important to
+%the research project.
+
+%% 5 Showing frequncy of task switching figure for quick glance 
+
+figure1 = figure('Name', 'Taskswitches','Color','w');
+
+switchCounts = histcounts(validTrials.taskswitches, 0.5:1:7.5);
+bar(1:7, switchCounts, 'FaceColor', easyColor);
+text(1:7, switchCounts, string(switchCounts), 'HorizontalAlignment', 'center', ...
+     'VerticalAlignment', 'bottom', 'FontSize', 12);
+xlabel('Number of task switches in the trial');
+ylabel('Number of trials');
+title('Task switches per trial');
+exportgraphics(figure1, fullfile(outputFolder,"Figure1_Taskswitches.png"))
+
+%cool thing about this is that I can make figures and save them to the
+%output folder using exportgraphics function...
+
 
 
 % function 
@@ -121,4 +170,3 @@ else
 end 
 end 
 
-% 
