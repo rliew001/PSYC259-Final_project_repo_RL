@@ -1,0 +1,378 @@
+---
+title: "Quarttoreport_psyc259_taskschedulingproject"
+author: "Ryan Liew"
+---
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+
+```{r} Overview}
+# this experiment is asking how poeple schedule two task shown side by side on the screen.
+#The original script, `TS_DataAnalysis_v4.m`, worked, but it was hard to change, only ran on my computer, and the naming convention of the files caused confusion. I wrote a new script,`TSExp1_DataAnalysis_PSYC259_improved.m`, that makes three changes:
+  
+#1. Settings at the top (efficiency, sharing/reproducibility)
+#2. One loop that unpacks the trial level and the response level together (efficiency, fidelity)
+#3. A naming convention and one folder for the files the script saves (fidelity, sharing/reproducibility)
+
+#The new script has six sections, listed at the top of the file:
+  
+
+#% 1. Settings
+#% 2. Loop for loading participant files
+#% 3. Saving the data into a CSV
+#% 4. Showing quick descriptives
+#% 5. figure of task switching frequency
+#% 6. Helper function to exstract data from structure
+
+## What is in the github repository?
+
+#`Data_participants_exp1' which has all of the raw data files for each participant
+#`TS_DataAnalysis_v4.m` which was the old data analysis program that I used to analyze the data from this experiment
+#`combined_data.csv`, `all_responses_done_data.csv`, `cleaned_combined_data_rteasy.csv`, `cleaned_combined_data_both_rt.csv`, `new_cleaned_responseallData.csv'. These were all of the csv files that were generated from the old data analysis script 
+#`TSExp1_DataAnalysis_PSYC259_improved.m` | **After**: the new import and cleaning script |
+#`TS_Exp1_v7_outputs' is the folder that has all of the generated outputs from the new data analysis program called TSExp1_DataAnalysis_PSYC259_improved.m 
+#Files that were saved by the new improved script are  `TS_Exp1_v7_trials.csv`, `TS_Exp1_v7_responses.csv`,and `Figure1_Taskswitches.png` 
+#`TSExp1_PSYC259_report.qmd` is this quartto pdf file that was generated as a report 
+  
+  ## How the data is stored
+  
+#Each `.mat` file holds one structure, `Block`. Inside it, `Block.Trial` holds the 12 trials, and each trial's `ResponsesDone` holds its 8 responses
+
+#each block has a trial field, and in that field there is the trial level data which is the macro data of the trial itself, and inside of the trial level there is the responseddone field which has data within a trial that houses all of the individual responses that were made within the trial along with repsonse time and accuracies.
+
+
+# Change 1: settings at the top of the script
+
+#Reason and the problem. The old script started unpacking data straight away. Where the data was, and the choices about the data, were typed straight into the sections rather than having a setting chunk that dictates how the data should be organized and visualized
+
+#The data folder was the full path to my laptop, so the script only ran on my computer. The path was typed more than once, which is redundant and erorr prone 
+#The outlier cutoff was typed by hand in each cleaning section. 
+
+#below is an example in the matlab program that has the line number which shows me reload the directory twice to get the trial and response level data 
+#
+#% --- TS_DataAnalysis_v4.m (before), lines 13 and 112 ---
+#dataDir = 'C:\Users\Ryanl\OneDrive\Documents\MATLAB\Task_Scheduling\Data_participants_exp1';
+#...
+#dataDir = 'C:\Users\Ryanl\OneDrive\Documents\MATLAB\Task_Scheduling\Data_participants_exp1';
+#```
+#these lines of code were also codes that were redundant and made the program more error prone for taking out outliars
+
+#% --- TS_DataAnalysis_v4.m (before), lines 201-202, 244, 285-286 ---
+#        % Determine the upper bound for outliers (mean + 3 SD)
+#        upper_bound = mean_rt + 2 * std_rt;
+#...
+#        upper_bound = mean_rt + 2 * std_rt;
+#...
+#    upper_bound_easy = mean_rt_easy + 2 * std_rt_easy;
+#    lower_bound_easy = mean_rt_easy - 2 * std_rt_easy;
+#```
+
+#hanges that were made Section 1 of the new script finds the folders from wherever the script is saved, and sets the analysis choices and cutoffs and aesthetics, before any data is loaded.
+
+#below is the example code that was used in the improved script 
+
+
+#% --- TSExp1_DataAnalysis_PSYC259_improved.m (after), lines 12-43 ---
+#%% 1. Settings
+#clear ; close all ; clc ;
+
+#% Folders (relative to this file, so the script works on any computer)
+#MainFolder = fileparts(mfilename('fullpath'));
+#if isempty(MainFolder) || ~exist(fullfile(MainFolder, 'Data_participants_exp1'), 'dir')
+#    MainFolder = pwd;   % fall back to MATLAB's Current Folder
+#end
+#dataFolder   = fullfile(MainFolder, 'Data_participants_exp1');
+#outputFolder = fullfile(MainFolder, 'TS_Exp1_v7_outputs');
+#if ~exist(dataFolder, 'dir')
+#error('%s. not found, change the folder and run the code again?', dataFolder);
+#end
+
+#% Analysis choices (change them here, nowhere else)
+#outlierCutoffSD   = 2;   % a response time is an outlier if it is more than 2 SD
+#firstTrialsToSkip = 2;   % Skipping the first 2 trials due to it being a practice trial
+#expectedTrials    = 12;  % trials per subject
+#expectedResponses = 8;   % responses per trial
+
+#% Labels and colors used in every figure
+#taskNames      = ["Easy task (5 present)", "Hard task (odd & even)"];
+#sideNames      = ["Left", "Right"];
+#conditionNames = ["Left Easy", "Right Easy"];
+#easyColor = [0 61 165] / 255;    % blue
+#hardColor = [200 30 30] / 255;   % red
+#taskColors = [easyColor; hardColor];
+
+#set(groot, 'defaultAxesFontName', 'Times New Roman', 'defaultAxesFontSize', 14, 'defaultTextFontName', 'Times New Roman', 'defaultLineLineWidth', 2, ...'defaultErrorbarLineWidth', 2);
+
+
+#How the settings work 
+
+#`clear; close all; clc` starts every run from an empty workspace, with no open figures and a clean Command Window.
+  
+#`mfilename('fullpath')` gives the location of the running script, and `fileparts` keeps only its folder. `fullfile` joins folder names with the right slash for the computer. If the data folder is not next to the script, the script uses MATLAB's Current Folder (`pwd`) instead, and if it still cannot find the data, it stops with a message.
+
+#How adding the settings help?
+
+#1. Sharing/reproducibility:* anyone who downloads this repository can run the script without editing a path.
+#2. Efficiency and fidelity:* a choice is changed in one place and every section uses the same value, so a comment and the code will not be different from each other (as with 3 SD vs. 2 SD).
+
+# Change 2: contructing one loop to unpack both the trial and response level data all at once rather than having two separate loops
+
+#reason for this chahge;
+#The old script unpacked the structure twice. Its first section loaded every file and looped through the trials and responses to build the response table. Its second section set the same folder again, listed the same files, loaded every file a second time, and looped through the trials again to build the trial table. The code was also in the opposite order to the data where I unpacked the responses first before the trials
+
+#Below is an example of the code that was utilized for data analysis previosuly 
+#% --- TS_DataAnalysis_v4.m (before), first section: response level ---
+#for subj = 1:length(files)                   
+#    filePath = fullfile(dataDir, files(subj).name);
+#    loadedData = load(filePath);             
+
+#    for k = 1:length(participant.Trial)      
+        
+#        for resp = 1:length(responsesDone)   
+           
+#            if isempty(responseAccuracy)    % I totally forgot why we did this...
+#                responseAccuracy = 1;       
+#           end
+#            if isempty(responseTaskRow)
+#               responseTaskRow = 0;        
+#            end
+
+
+
+#Changes that were made in this new program  Section 2 of the new script has one loop: for each file, for each trial invthat file, for each response in that trial. Both tables are filled at the same time.
+
+
+#TSExp1_DataAnalysis_PSYC259_improved.m 
+#participantfiles = dir(fullfile(dataFolder, '*.mat'));
+#trialrows    = struct([]); % starting with an empty struct array so we can add the data inside
+#responserows = struct([]);
+
+#for subjectNumber = 1:numel(participantfiles)
+#    filename = participantfiles(subjectNumber).name;
+#    filecontents = load(fullfile(dataFolder, filename));
+#    columnnames = fieldnames(filecontents);
+#    trials = filecontents.(columnnames{1}).Trial;
+
+#    for trialnumber = 1:numel(trials)
+#        trial = trials(trialnumber);
+#        responses = trial.ResponsesDone;
+
+#        numberofresponses = numel(responses);
+#        throwawaytrial = numberofresponses ~= expectedResponses;
+#        whichtaskyoustartedwith = getvalue(responses(1), 'TaskEase');
+#        whichsideyoustartedwith = getvalue(responses(1), 'ResponseSide');
+
+#        for responsenumber = 1:numberofresponses
+#            response = responses(responsenumber);
+#            responserows(end+1).subjectNumber = subjectNumber;
+#            responserows(end).trialnumber = trialnumber;
+#            responserows(end).responsenumber = responsenumber;
+#            responserows(end).taskdifficulty = getvalue(response, "TaskEase");
+#            responserows(end).taskrow = getvalue(response, 'TaskRow');
+#            responserows(end).responsetime = getvalue(response,'ResponseTime');
+#            responserows(end).accuracy = getvalue(response,'Accuracy');
+#            responserows(end).throwawaytrial = throwawaytrial;
+#        end
+
+#        trialrows(end+1).subjectNumber = subjectNumber;
+#        trialrows(end).trialnumber = trialnumber;
+#        trialrows(end).easytaskside = getvalue(trial, 'EasyTaskSide');
+#        trialrows(end).hardtaskside = getvalue(trial, 'HardTaskSide');
+#        trialrows(end).totalaccuracy = getvalue(trial, 'SumAccuracy');
+#        trialrows(end).completiontime = getvalue(trial, 'CompletionTime');
+#        trialrows(end).taskswitches = getvalue(trial, 'TaskSwitches');
+#        trialrows(end).totaleasyrt = sum(trial.EasyTaskRT);
+#        trialrows(end).totalhardrt = sum(trial.HardTaskRT);
+#        trialrows(end).numberofresponses = numberofresponses;
+#        trialrows(end).throwawaytrial = throwawaytrial;
+#    end
+#end
+
+#trialTable = struct2table(trialrows);
+#responseTable = struct2table(responserows);
+
+#a function was created to make it easier to get the fields from within the structure 
+#function value = getvalue(structure, fieldname)
+#if isfield(structure,fieldname) && ~isempty(structure.(fieldname))
+#    value = structure.(fieldname);
+#else
+#    value = NaN;
+#end
+#end
+
+
+#How it works:
+
+#`dir` lists every `.mat` file in the data folder, and the outer loop goes through them;
+#`subjectNumber` is the file's position in that list.
+# `load` opens a file once. `fieldnames` gets the name of the saved structure (`Block`), so `filecontents.(columnnames{1}).Trial` reaches the 12 trials without typing the name.
+#`struct([])` starts an empty list of rows. `responserows(end+1)` adds a new row at the end of the list, and `responserows(end)` fills in that same row. After the loops, `struct2table` turns each list into a table.
+#`throwawaytrial` is true when a trial does not have exactly `expectedResponses` (8) responses, which happens when the task had a recording glitch.
+#`getvalue` returns a field's value, or `NaN` when the task did not record it. The old script filled values in, but the author forgot why that was the case (accuracy = 1, row = 0, task switches = 1).
+
+#How this new change helps with the workflow
+
+#Efficiency. Each file is loaded once instead of twice, and the unpacking code is written once, in the same order as the data.
+# Fidelity. making sure that as we are unpacking the data that values dont get added in without writing a comment as to why the researchers did that.
+
+```
+
+```{r} Output before (section that unpacks the data)}
+
+# Why are we making this change to this section? 
+
+#The image below shows the output of the data analysis program that unpacks the structure that shows the first few rows within the table that was made. 
+
+#In addition to that, the outliars were replaced with NaN without me visually inspecting whether those were truely the trials that we want to leave out 
+
+#The problem with this is that we do not know which rows were taken out, or which rows from which subject had the outliars, this makes it hard to know whether the majority of outliars come from the same subjects, or if they are from various subjects.
+
+#All of these reasons reduce the efficiency and reproducibility of the data once the data was analyzed. 
+```
+
+![](images/psyc259_before_loopingcode.png)
+
+```{r} output after the change (the section that unpacks the data)}
+
+#Reason for this change
+
+#Below are tables detailing the data that was unpacked and stored in two seperate tables. We can see that the table is organized based on responseTable, which is the Response level data, and trialTable which is the trial level data.
+
+#Within the table we can inspect the data based on whether it is a throwawaytrial (which are trials that either have more (or less) responses done in each trial, or if the reposnse times for those trials were more than the stated cuttoff above)
+```
+
+![](images/psyc259_after_trialtable.png)
+
+```{r}response table (repsonse level) in the improved workflow code}
+
+```
+
+![](images/psyc259_after_responsetable.png)
+
+```{r} Section 3 (file saving and naming convention)}
+
+#Why are we making this change?
+
+#The image below shows the lines in the old program that saves the files
+
+#The loaction of where the file is saved is based on whatever the folder Matlab has opened at that time, which makes finding the file more difficult
+
+#There could be problems that copies of the same files can end up in more than one folder (For example, either in Task_Schdueling or Data_particpants_exp1 folder.)
+
+# In addition to that, there was no concerete naming convention that was abided to, so the files that were found were unclear as to which level o data is in the files or what was done to it. 
+
+#The only way to know what was in the file was to open in and check, and even then it is not clear what was changed within the file. 
+```
+
+![](images/psych259_before_namingconvention_combineddata.png)
+
+![](images/psych259_before_namingconvention_cleanedcombineddatarteasy-01.png)![](images/psych259_before_namingconvention_cleanedcombineddata.png)
+
+![](images/psych259_before_namingconvention_responsealldata.png)
+
+```{r}
+# The image below shows the new section 3, which saves the two tables that were made in section 2 
+
+#the naming convention is kept simple. so there is "TS" which is the research project for the data. we also have which experiment the data comes from, in which case this data comes from exp 1, we also have the version number of the data analysis program, that tells us which version we are using and saving the data. Finally we have the level of data that the file is saving, either the trial level or the repsonse level. 
+
+# you might also see in the file that since we have added an extra column that shows which row has outliars in them, we can visually inspect the repsonse times and accruacies of those data without turning them into NaNs without first inspecting the data. 
+```
+
+![](images/psyc259_savingtables.png)
+
+![](images/psych259_triallevel_datafile.png)
+
+![](images/psych259_responselevel_datafile.png)
+
+```{r}
+# How this helps with the workflow
+
+#Anyone who opens the output folder can tell what each file is from its name, without opening it.
+
+#Every output is saved in one place, so there are no copies of the same file in different folders.
+
+#The version number in the file name shows which version of the program made the file.
+
+#This improves the fidelity of the data and makes the project easier to share and reproduce.
+```
+
+```{r} Section 4 (quick descriptives)}
+
+#Why are we making this change to this section?
+
+#The comment in the old program says that outliers are 3 SD above the mean, but the code uses 2 SD.
+
+#The cutoff (2) was typed by hand in each section, so changing it meant finding and changing every copy.
+
+#There were two different outlier rules: one section used each row of each task, and another section used each task, above and below the mean.
+
+#The outliers were overwritten with NaN, so the original response times were gone and there was no record of which responses were taken out or which subjects they came from. In the old program, there was also not any program that shows at a high level what the descriptives look like 
+```
+
+![](images/psych259_descriptives_outliarcleaning.png)
+
+![](images/psych259_descriptives_outliarcleaning_hard.png)
+
+```{r}
+#The changes that were made 
+
+#A new column, isoutliarrt, is added to the response table, and every response starts as not an outlier (0).
+
+#For each task (easy and hard) and each row (1 to 4), the loop takes the response times from trials that are not throwaway trials.
+
+#Each response time is turned into a z-score, which is how many standard deviations it is from the mean of that task and row.
+
+#A response time is marked as an outlier (1) if it is more than outlierCutoffSD (2) standard deviations from the mean, using the cutoff that is set once in Section 1.
+
+#Nothing is deleted so the researcher can visually look at the outliars and ake a decision. validResponses variable leaves out the throwaway trials, keptResponses also leaves out the outliers, and validTrials leaves out the throwaway trials from the trial table.
+
+#The program also prints how many outliers there are for each task
+
+#The program prints the five slowest responses with the subject, trial, task and row, so the outliers can be checked.
+
+#The descriptives are printed with labels and only use trials that are not throwawaytrials
+```
+
+![](images/psych259_descriptives_outliarcleaning_output.png)
+
+![](images/psych259_decriptives_changed_outliarcleaning.png)
+
+```{r}
+#How does this help with the workflow?
+
+#There is one outlier rule, and the cutoff is set in one place, so the comment and the code will not be different from each other 
+
+#Changing outlierCutoffSD in Section 1 changes which responses are flagged everywhere in the progra, this makes it easier to change settings without needing to filter line by line and find the code that does the cleaning. 
+
+#The original response times are kept, so we can see which responses were flagged and which subjects they come from.
+
+#The descriptives are printed every time the program runs, so the data can be checked at a high level in the command window 
+```
+
+```{r} Section 5 (generating figures)}
+
+#why are we making (in this case, adding a new section that the old program does not have) this change?
+
+#The figure used every trial, including the 5 trials with a recording glitch, whose missing task switch count had been filled in as 1.
+
+#The font, font size and color were typed by hand into every label of every figure.
+
+#The figure was only shown on the screen and was not saved, so it had to be made again each time it was needed.
+
+#By adding this new section, we can visually look at what the data look like, and the figure is also saved in the output folder for easier viewing without needing to run the program again. 
+
+```
+
+![![](images/clipboard-867369307.png)](images/psych259_figuremaking.png)
+
+```{r}
+ #How does this help with the workflow?
+
+#The figure is made from the same tables as the rest of the program, with the throwaway trials left out.
+
+#The look of every figure is set in one place, so all figures match and can be changed together.
+
+#The figure is saved automatically every time the program runs, so it is always up to date with the data.
+
+```

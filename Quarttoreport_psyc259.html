@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Ryan Liew">
+
+<title>Quarttoreport_psyc259_taskschedulingproject</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="Quarttoreport_psyc259_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Quarttoreport_psyc259_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="Quarttoreport_psyc259_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="Quarttoreport_psyc259_files/libs/quarto-html/popper.min.js"></script>
+<script src="Quarttoreport_psyc259_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Quarttoreport_psyc259_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Quarttoreport_psyc259_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Quarttoreport_psyc259_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Quarttoreport_psyc259_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Quarttoreport_psyc259_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Quarttoreport_psyc259_files/libs/bootstrap/bootstrap-215b371544c282197b31c8aa00ce3677.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Quarttoreport_psyc259_taskschedulingproject</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Ryan Liew </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="quarto" class="level2">
+<h2 class="anchored" data-anchor-id="quarto">Quarto</h2>
+<p>Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <a href="https://quarto.org" class="uri">https://quarto.org</a>.</p>
+<pre class="{r} Overview}"><code># this experiment is asking how poeple schedule two task shown side by side on the screen.
+#The original script, `TS_DataAnalysis_v4.m`, worked, but it was hard to change, only ran on my computer, and the naming convention of the files caused confusion. I wrote a new script,`TSExp1_DataAnalysis_PSYC259_improved.m`, that makes three changes:
+  
+#1. Settings at the top (efficiency, sharing/reproducibility)
+#2. One loop that unpacks the trial level and the response level together (efficiency, fidelity)
+#3. A naming convention and one folder for the files the script saves (fidelity, sharing/reproducibility)
+
+#The new script has six sections, listed at the top of the file:
+  
+
+#% 1. Settings
+#% 2. Loop for loading participant files
+#% 3. Saving the data into a CSV
+#% 4. Showing quick descriptives
+#% 5. figure of task switching frequency
+#% 6. Helper function to exstract data from structure
+
+## What is in the github repository?
+
+#`Data_participants_exp1' which has all of the raw data files for each participant
+#`TS_DataAnalysis_v4.m` which was the old data analysis program that I used to analyze the data from this experiment
+#`combined_data.csv`, `all_responses_done_data.csv`, `cleaned_combined_data_rteasy.csv`, `cleaned_combined_data_both_rt.csv`, `new_cleaned_responseallData.csv'. These were all of the csv files that were generated from the old data analysis script 
+#`TSExp1_DataAnalysis_PSYC259_improved.m` | **After**: the new import and cleaning script |
+#`TS_Exp1_v7_outputs' is the folder that has all of the generated outputs from the new data analysis program called TSExp1_DataAnalysis_PSYC259_improved.m 
+#Files that were saved by the new improved script are  `TS_Exp1_v7_trials.csv`, `TS_Exp1_v7_responses.csv`,and `Figure1_Taskswitches.png` 
+#`TSExp1_PSYC259_report.qmd` is this quartto pdf file that was generated as a report 
+  
+  ## How the data is stored
+  
+#Each `.mat` file holds one structure, `Block`. Inside it, `Block.Trial` holds the 12 trials, and each trial's `ResponsesDone` holds its 8 responses
+
+#each block has a trial field, and in that field there is the trial level data which is the macro data of the trial itself, and inside of the trial level there is the responseddone field which has data within a trial that houses all of the individual responses that were made within the trial along with repsonse time and accuracies.
+
+
+# Change 1: settings at the top of the script
+
+#Reason and the problem. The old script started unpacking data straight away. Where the data was, and the choices about the data, were typed straight into the sections rather than having a setting chunk that dictates how the data should be organized and visualized
+
+#The data folder was the full path to my laptop, so the script only ran on my computer. The path was typed more than once, which is redundant and erorr prone 
+#The outlier cutoff was typed by hand in each cleaning section. 
+
+#below is an example in the matlab program that has the line number which shows me reload the directory twice to get the trial and response level data 
+#
+#% --- TS_DataAnalysis_v4.m (before), lines 13 and 112 ---
+#dataDir = 'C:\Users\Ryanl\OneDrive\Documents\MATLAB\Task_Scheduling\Data_participants_exp1';
+#...
+#dataDir = 'C:\Users\Ryanl\OneDrive\Documents\MATLAB\Task_Scheduling\Data_participants_exp1';
+#```
+#these lines of code were also codes that were redundant and made the program more error prone for taking out outliars
+
+#% --- TS_DataAnalysis_v4.m (before), lines 201-202, 244, 285-286 ---
+#        % Determine the upper bound for outliers (mean + 3 SD)
+#        upper_bound = mean_rt + 2 * std_rt;
+#...
+#        upper_bound = mean_rt + 2 * std_rt;
+#...
+#    upper_bound_easy = mean_rt_easy + 2 * std_rt_easy;
+#    lower_bound_easy = mean_rt_easy - 2 * std_rt_easy;
+#```
+
+#hanges that were made Section 1 of the new script finds the folders from wherever the script is saved, and sets the analysis choices and cutoffs and aesthetics, before any data is loaded.
+
+#below is the example code that was used in the improved script 
+
+
+#% --- TSExp1_DataAnalysis_PSYC259_improved.m (after), lines 12-43 ---
+#%% 1. Settings
+#clear ; close all ; clc ;
+
+#% Folders (relative to this file, so the script works on any computer)
+#MainFolder = fileparts(mfilename('fullpath'));
+#if isempty(MainFolder) || ~exist(fullfile(MainFolder, 'Data_participants_exp1'), 'dir')
+#    MainFolder = pwd;   % fall back to MATLAB's Current Folder
+#end
+#dataFolder   = fullfile(MainFolder, 'Data_participants_exp1');
+#outputFolder = fullfile(MainFolder, 'TS_Exp1_v7_outputs');
+#if ~exist(dataFolder, 'dir')
+#error('%s. not found, change the folder and run the code again?', dataFolder);
+#end
+
+#% Analysis choices (change them here, nowhere else)
+#outlierCutoffSD   = 2;   % a response time is an outlier if it is more than 2 SD
+#firstTrialsToSkip = 2;   % Skipping the first 2 trials due to it being a practice trial
+#expectedTrials    = 12;  % trials per subject
+#expectedResponses = 8;   % responses per trial
+
+#% Labels and colors used in every figure
+#taskNames      = ["Easy task (5 present)", "Hard task (odd &amp; even)"];
+#sideNames      = ["Left", "Right"];
+#conditionNames = ["Left Easy", "Right Easy"];
+#easyColor = [0 61 165] / 255;    % blue
+#hardColor = [200 30 30] / 255;   % red
+#taskColors = [easyColor; hardColor];
+
+#set(groot, 'defaultAxesFontName', 'Times New Roman', 'defaultAxesFontSize', 14, 'defaultTextFontName', 'Times New Roman', 'defaultLineLineWidth', 2, ...'defaultErrorbarLineWidth', 2);
+
+
+#How the settings work 
+
+#`clear; close all; clc` starts every run from an empty workspace, with no open figures and a clean Command Window.
+  
+#`mfilename('fullpath')` gives the location of the running script, and `fileparts` keeps only its folder. `fullfile` joins folder names with the right slash for the computer. If the data folder is not next to the script, the script uses MATLAB's Current Folder (`pwd`) instead, and if it still cannot find the data, it stops with a message.
+
+#How adding the settings help?
+
+#1. Sharing/reproducibility:* anyone who downloads this repository can run the script without editing a path.
+#2. Efficiency and fidelity:* a choice is changed in one place and every section uses the same value, so a comment and the code will not be different from each other (as with 3 SD vs. 2 SD).
+
+# Change 2: contructing one loop to unpack both the trial and response level data all at once rather than having two separate loops
+
+#reason for this chahge;
+#The old script unpacked the structure twice. Its first section loaded every file and looped through the trials and responses to build the response table. Its second section set the same folder again, listed the same files, loaded every file a second time, and looped through the trials again to build the trial table. The code was also in the opposite order to the data where I unpacked the responses first before the trials
+
+#Below is an example of the code that was utilized for data analysis previosuly 
+#% --- TS_DataAnalysis_v4.m (before), first section: response level ---
+#for subj = 1:length(files)                   
+#    filePath = fullfile(dataDir, files(subj).name);
+#    loadedData = load(filePath);             
+
+#    for k = 1:length(participant.Trial)      
+        
+#        for resp = 1:length(responsesDone)   
+           
+#            if isempty(responseAccuracy)    % I totally forgot why we did this...
+#                responseAccuracy = 1;       
+#           end
+#            if isempty(responseTaskRow)
+#               responseTaskRow = 0;        
+#            end
+
+
+
+#Changes that were made in this new program  Section 2 of the new script has one loop: for each file, for each trial invthat file, for each response in that trial. Both tables are filled at the same time.
+
+
+#TSExp1_DataAnalysis_PSYC259_improved.m 
+#participantfiles = dir(fullfile(dataFolder, '*.mat'));
+#trialrows    = struct([]); % starting with an empty struct array so we can add the data inside
+#responserows = struct([]);
+
+#for subjectNumber = 1:numel(participantfiles)
+#    filename = participantfiles(subjectNumber).name;
+#    filecontents = load(fullfile(dataFolder, filename));
+#    columnnames = fieldnames(filecontents);
+#    trials = filecontents.(columnnames{1}).Trial;
+
+#    for trialnumber = 1:numel(trials)
+#        trial = trials(trialnumber);
+#        responses = trial.ResponsesDone;
+
+#        numberofresponses = numel(responses);
+#        throwawaytrial = numberofresponses ~= expectedResponses;
+#        whichtaskyoustartedwith = getvalue(responses(1), 'TaskEase');
+#        whichsideyoustartedwith = getvalue(responses(1), 'ResponseSide');
+
+#        for responsenumber = 1:numberofresponses
+#            response = responses(responsenumber);
+#            responserows(end+1).subjectNumber = subjectNumber;
+#            responserows(end).trialnumber = trialnumber;
+#            responserows(end).responsenumber = responsenumber;
+#            responserows(end).taskdifficulty = getvalue(response, "TaskEase");
+#            responserows(end).taskrow = getvalue(response, 'TaskRow');
+#            responserows(end).responsetime = getvalue(response,'ResponseTime');
+#            responserows(end).accuracy = getvalue(response,'Accuracy');
+#            responserows(end).throwawaytrial = throwawaytrial;
+#        end
+
+#        trialrows(end+1).subjectNumber = subjectNumber;
+#        trialrows(end).trialnumber = trialnumber;
+#        trialrows(end).easytaskside = getvalue(trial, 'EasyTaskSide');
+#        trialrows(end).hardtaskside = getvalue(trial, 'HardTaskSide');
+#        trialrows(end).totalaccuracy = getvalue(trial, 'SumAccuracy');
+#        trialrows(end).completiontime = getvalue(trial, 'CompletionTime');
+#        trialrows(end).taskswitches = getvalue(trial, 'TaskSwitches');
+#        trialrows(end).totaleasyrt = sum(trial.EasyTaskRT);
+#        trialrows(end).totalhardrt = sum(trial.HardTaskRT);
+#        trialrows(end).numberofresponses = numberofresponses;
+#        trialrows(end).throwawaytrial = throwawaytrial;
+#    end
+#end
+
+#trialTable = struct2table(trialrows);
+#responseTable = struct2table(responserows);
+
+#a function was created to make it easier to get the fields from within the structure 
+#function value = getvalue(structure, fieldname)
+#if isfield(structure,fieldname) &amp;&amp; ~isempty(structure.(fieldname))
+#    value = structure.(fieldname);
+#else
+#    value = NaN;
+#end
+#end
+
+
+#How it works:
+
+#`dir` lists every `.mat` file in the data folder, and the outer loop goes through them;
+#`subjectNumber` is the file's position in that list.
+# `load` opens a file once. `fieldnames` gets the name of the saved structure (`Block`), so `filecontents.(columnnames{1}).Trial` reaches the 12 trials without typing the name.
+#`struct([])` starts an empty list of rows. `responserows(end+1)` adds a new row at the end of the list, and `responserows(end)` fills in that same row. After the loops, `struct2table` turns each list into a table.
+#`throwawaytrial` is true when a trial does not have exactly `expectedResponses` (8) responses, which happens when the task had a recording glitch.
+#`getvalue` returns a field's value, or `NaN` when the task did not record it. The old script filled values in, but the author forgot why that was the case (accuracy = 1, row = 0, task switches = 1).
+
+#How this new change helps with the workflow
+
+#Efficiency. Each file is loaded once instead of twice, and the unpacking code is written once, in the same order as the data.
+# Fidelity. making sure that as we are unpacking the data that values dont get added in without writing a comment as to why the researchers did that.
+</code></pre>
+<pre class="{r} Output before (section that unpacks the data)}"><code>
+# Why are we making this change to this section? 
+
+#The image below shows the output of the data analysis program that unpacks the structure that shows the first few rows within the table that was made. 
+
+#In addition to that, the outliars were replaced with NaN without me visually inspecting whether those were truely the trials that we want to leave out 
+
+#The problem with this is that we do not know which rows were taken out, or which rows from which subject had the outliars, this makes it hard to know whether the majority of outliars come from the same subjects, or if they are from various subjects.
+
+#All of these reasons reduce the efficiency and reproducibility of the data once the data was analyzed. </code></pre>
+<p><img src="images/psyc259_before_loopingcode.png" class="img-fluid"></p>
+<pre class="{r} output after the change (the section that unpacks the data)}"><code>
+#Reason for this change
+
+#Below are tables detailing the data that was unpacked and stored in two seperate tables. We can see that the table is organized based on responseTable, which is the Response level data, and trialTable which is the trial level data.
+
+#Within the table we can inspect the data based on whether it is a throwawaytrial (which are trials that either have more (or less) responses done in each trial, or if the reposnse times for those trials were more than the stated cuttoff above)</code></pre>
+<p><img src="images/psyc259_after_trialtable.png" class="img-fluid"></p>
+<pre class="{r}response table (repsonse level) in the improved workflow code}"><code></code></pre>
+<p><img src="images/psyc259_after_responsetable.png" class="img-fluid"></p>
+<pre class="{r} Section 3 (file saving and naming convention)}"><code>
+#Why are we making this change?
+
+#The image below shows the lines in the old program that saves the files
+
+#The loaction of where the file is saved is based on whatever the folder Matlab has opened at that time, which makes finding the file more difficult
+
+#There could be problems that copies of the same files can end up in more than one folder (For example, either in Task_Schdueling or Data_particpants_exp1 folder.)
+
+# In addition to that, there was no concerete naming convention that was abided to, so the files that were found were unclear as to which level o data is in the files or what was done to it. 
+
+#The only way to know what was in the file was to open in and check, and even then it is not clear what was changed within the file. </code></pre>
+<p><img src="images/psych259_before_namingconvention_combineddata.png" class="img-fluid"></p>
+<p><img src="images/psych259_before_namingconvention_cleanedcombineddatarteasy-01.png" class="img-fluid"><img src="images/psych259_before_namingconvention_cleanedcombineddata.png" class="img-fluid"></p>
+<p><img src="images/psych259_before_namingconvention_responsealldata.png" class="img-fluid"></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The image below shows the new section 3, which saves the two tables that were made in section 2 </span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#the naming convention is kept simple. so there is "TS" which is the research project for the data. we also have which experiment the data comes from, in which case this data comes from exp 1, we also have the version number of the data analysis program, that tells us which version we are using and saving the data. Finally we have the level of data that the file is saving, either the trial level or the repsonse level. </span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co"># you might also see in the file that since we have added an extra column that shows which row has outliars in them, we can visually inspect the repsonse times and accruacies of those data without turning them into NaNs without first inspecting the data. </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><img src="images/psyc259_savingtables.png" class="img-fluid"></p>
+<p><img src="images/psych259_triallevel_datafile.png" class="img-fluid"></p>
+<p><img src="images/psych259_responselevel_datafile.png" class="img-fluid"></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># How this helps with the workflow</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">#Anyone who opens the output folder can tell what each file is from its name, without opening it.</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">#Every output is saved in one place, so there are no copies of the same file in different folders.</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co">#The version number in the file name shows which version of the program made the file.</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co">#This improves the fidelity of the data and makes the project easier to share and reproduce.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="{r} Section 4 (quick descriptives)}"><code>
+#Why are we making this change to this section?
+
+#The comment in the old program says that outliers are 3 SD above the mean, but the code uses 2 SD.
+
+#The cutoff (2) was typed by hand in each section, so changing it meant finding and changing every copy.
+
+#There were two different outlier rules: one section used each row of each task, and another section used each task, above and below the mean.
+
+#The outliers were overwritten with NaN, so the original response times were gone and there was no record of which responses were taken out or which subjects they came from. In the old program, there was also not any program that shows at a high level what the descriptives look like </code></pre>
+<p><img src="images/psych259_descriptives_outliarcleaning.png" class="img-fluid"></p>
+<p><img src="images/psych259_descriptives_outliarcleaning_hard.png" class="img-fluid"></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">#The changes that were made </span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">#A new column, isoutliarrt, is added to the response table, and every response starts as not an outlier (0).</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">#For each task (easy and hard) and each row (1 to 4), the loop takes the response times from trials that are not throwaway trials.</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co">#Each response time is turned into a z-score, which is how many standard deviations it is from the mean of that task and row.</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co">#A response time is marked as an outlier (1) if it is more than outlierCutoffSD (2) standard deviations from the mean, using the cutoff that is set once in Section 1.</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="co">#Nothing is deleted so the researcher can visually look at the outliars and ake a decision. validResponses variable leaves out the throwaway trials, keptResponses also leaves out the outliers, and validTrials leaves out the throwaway trials from the trial table.</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="co">#The program also prints how many outliers there are for each task</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="co">#The program prints the five slowest responses with the subject, trial, task and row, so the outliers can be checked.</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="co">#The descriptives are printed with labels and only use trials that are not throwawaytrials</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><img src="images/psych259_descriptives_outliarcleaning_output.png" class="img-fluid"></p>
+<p><img src="images/psych259_decriptives_changed_outliarcleaning.png" class="img-fluid"></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">#How does this help with the workflow?</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co">#There is one outlier rule, and the cutoff is set in one place, so the comment and the code will not be different from each other </span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co">#Changing outlierCutoffSD in Section 1 changes which responses are flagged everywhere in the progra, this makes it easier to change settings without needing to filter line by line and find the code that does the cleaning. </span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co">#The original response times are kept, so we can see which responses were flagged and which subjects they come from.</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co">#The descriptives are printed every time the program runs, so the data can be checked at a high level in the command window </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<pre class="{r} Section 5 (generating figures)}"><code>
+#why are we making (in this case, adding a new section that the old program does not have) this change?
+
+#The figure used every trial, including the 5 trials with a recording glitch, whose missing task switch count had been filled in as 1.
+
+#The font, font size and color were typed by hand into every label of every figure.
+
+#The figure was only shown on the screen and was not saved, so it had to be made again each time it was needed.
+
+#By adding this new section, we can visually look at what the data look like, and the figure is also saved in the output folder for easier viewing without needing to run the program again. 
+</code></pre>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/psych259_figuremaking.png" class="img-fluid figure-img"></p>
+<figcaption><img src="images/clipboard-867369307.png" class="img-fluid figure-img"></figcaption>
+</figure>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a> <span class="co">#How does this help with the workflow?</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co">#The figure is made from the same tables as the rest of the program, with the throwaway trials left out.</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="co">#The look of every figure is set in one place, so all figures match and can be changed together.</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="co">#The figure is saved automatically every time the program runs, so it is always up to date with the data.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
